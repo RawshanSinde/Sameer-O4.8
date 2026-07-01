@@ -1,0 +1,27 @@
+{
+  "name": "etherpad-recreation",
+  "version": "1.0.0",
+  "description": "A faithful recreation of Etherpad: a real-time collaborative document editor built with Node.js, Express, Socket.IO and SQLite.",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "etherpad",
+    "collaborative",
+    "editor",
+    "realtime",
+    "changeset",
+    "operational-transformation"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

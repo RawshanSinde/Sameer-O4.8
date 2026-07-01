@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: /Users/rawshansinde/claude-test/etherpad-replication-attemptS-4.8
+baselineLinesOfCode: 2431
+unicodeNewlines: true
+columnKind: utf16
+primaryLanguage: javascript
+creationMetadata:
+  cliVersion: 2.25.6
+  creationTime: 2026-07-01T04:26:25.170604Z
+buildMode: none
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

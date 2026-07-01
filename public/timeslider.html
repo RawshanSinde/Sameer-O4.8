@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pad History</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="pad-page timeslider-page">
+  <header class="editbar">
+    <div class="toolbar-group">
+      <strong class="ts-title">Revision history</strong>
+    </div>
+    <div class="toolbar-group">
+      <button class="tb-btn" id="firstBtn" title="First">&#171;</button>
+      <button class="tb-btn" id="prevBtn" title="Previous">&#8249;</button>
+      <input id="revSlider" type="range" min="0" max="0" value="0" class="rev-slider">
+      <button class="tb-btn" id="nextBtn" title="Next">&#8250;</button>
+      <button class="tb-btn" id="lastBtn" title="Latest">&#187;</button>
+    </div>
+    <div class="toolbar-group">
+      <span id="revLabel" class="rev-label">Revision 0</span>
+      <span id="revMeta" class="rev-meta muted"></span>
+    </div>
+    <div class="toolbar-group toolbar-right">
+      <button class="tb-btn" id="restoreBtn" title="Restore this revision">Restore this revision</button>
+      <a class="tb-btn" id="backBtn">Back to pad</a>
+    </div>
+  </header>
+
+  <div class="pad-body">
+    <main class="editor-area">
+      <div id="padeditor" class="padeditor readonly"></div>
+    </main>
+  </div>
+
+  <script src="/shared/AttributePool.js"></script>
+  <script src="/shared/Changeset.js"></script>
+  <script src="/static/js/AttribsCodec.js"></script>
+  <script src="/static/js/EditorDom.js"></script>
+  <script src="/static/js/timeslider.js"></script>
+</body>
+</html>

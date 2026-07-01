@@ -1,0 +1,7 @@
+node_modules/
+var/
+*.db
+*.db-shm
+*.db-wal
+tests/tmp-*.db
+.DS_Store

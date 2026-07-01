@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pad</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="pad-page">
+  <!-- Top bar: toolbar + pad info -->
+  <header id="editbar" class="editbar">
+    <div class="toolbar-group">
+      <button class="tb-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button class="tb-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+      <button class="tb-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+      <button class="tb-btn" data-cmd="strikethrough" title="Strikethrough"><s>S</s></button>
+    </div>
+    <div class="toolbar-group">
+      <button class="tb-btn" data-cmd="insertunorderedlist" title="Unordered list">&bull; List</button>
+      <button class="tb-btn" data-cmd="insertorderedlist" title="Ordered list">1. List</button>
+      <button class="tb-btn" data-cmd="indent" title="Indent">&#8594;|</button>
+      <button class="tb-btn" data-cmd="outdent" title="Outdent">|&#8592;</button>
+    </div>
+    <div class="toolbar-group">
+      <select class="tb-select" data-cmd="heading" title="Heading">
+        <option value="">Normal</option>
+        <option value="h1">Heading 1</option>
+        <option value="h2">Heading 2</option>
+        <option value="h3">Heading 3</option>
+      </select>
+      <button class="tb-btn" data-cmd="align-left" title="Align left">&#8801;</button>
+      <button class="tb-btn" data-cmd="align-center" title="Align center">&#8803;</button>
+      <button class="tb-btn" data-cmd="align-right" title="Align right">&#8802;</button>
+      <button class="tb-btn" data-cmd="link" title="Insert link">&#128279;</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="tb-btn" data-cmd="undo" title="Undo (Ctrl+Z)">&#8630;</button>
+      <button class="tb-btn" data-cmd="redo" title="Redo (Ctrl+Y)">&#8631;</button>
+    </div>
+    <div class="toolbar-group toolbar-right">
+      <button class="tb-btn" id="importExportBtn" title="Import/Export">Import/Export</button>
+      <button class="tb-btn" id="timesliderBtn" title="Revision history">History</button>
+      <button class="tb-btn" id="usersBtn" title="Users"><span id="userCount">1</span> &#128100;</button>
+      <button class="tb-btn" id="chatBtn" title="Chat">Chat</button>
+    </div>
+  </header>
+
+  <div class="pad-body">
+    <!-- The collaborative editor -->
+    <main class="editor-area">
+      <div id="padeditor" class="padeditor" contenteditable="true" spellcheck="true"></div>
+      <div id="connStatus" class="conn-status">Connecting…</div>
+    </main>
+
+    <!-- Right sidebar: user presence -->
+    <aside id="userlist" class="sidebar userlist hidden">
+      <div class="sidebar-header">Connected users</div>
+      <div class="myuser">
+        <span id="myColorSwatch" class="color-swatch"></span>
+        <input id="myNameInput" type="text" placeholder="Your name" maxlength="40">
+      </div>
+      <ul id="users" class="users"></ul>
+    </aside>
+  </div>
+
+  <!-- Chat panel -->
+  <section id="chatbox" class="chatbox hidden">
+    <div class="chatbox-header">
+      <span>Chat</span>
+      <button id="chatCloseBtn" class="chat-close">&times;</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="Type a message…" autocomplete="off">
+    </form>
+  </section>
+
+  <!-- Import/Export modal -->
+  <div id="ieModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Import / Export</span>
+        <button id="ieCloseBtn" class="chat-close">&times;</button>
+      </div>
+      <div class="modal-section">
+        <h4>Export current pad as</h4>
+        <a id="exportTxt" class="secondary-btn" href="#">Plain text</a>
+        <a id="exportHtml" class="secondary-btn" href="#">HTML</a>
+      </div>
+      <div class="modal-section">
+        <h4>Import from a file</h4>
+        <input type="file" id="importFile" accept=".txt,.html,.htm,.md">
+        <p class="muted">Replaces the current pad content. A new revision is created.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/AttributePool.js"></script>
+  <script src="/shared/Changeset.js"></script>
+  <script src="/static/js/AttribsCodec.js"></script>
+  <script src="/static/js/EditorDom.js"></script>
+  <script src="/static/js/pad.js"></script>
+</body>
+</html>
